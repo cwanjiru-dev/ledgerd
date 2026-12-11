@@ -37,6 +37,7 @@ explained.
 - [Development](#development)
 - [Continuous integration](#continuous-integration)
 - [Roadmap](#roadmap)
+- [Contributing](#contributing)
 - [License](#license)
 
 ---
@@ -345,6 +346,10 @@ Each item is a natural next change that fits the current boundaries:
 - **Streaming reconciliation** for statements that exceed memory.
 
 ---
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). Report security problems privately as described in [SECURITY.md](SECURITY.md). Release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

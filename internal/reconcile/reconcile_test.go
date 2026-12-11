@@ -2,6 +2,7 @@ package reconcile
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"math/rand/v2"
@@ -66,6 +67,21 @@ func TestReconcileRules(t *testing.T) {
 	}
 	if r.StatementTotal != 2074 || r.LedgerTotal != 1115 || r.Difference != 959 || r.Balanced() {
 		t.Fatalf("totals = %d/%d/%d", r.StatementTotal, r.LedgerTotal, r.Difference)
+	}
+}
+
+func TestEmptyResultsEncodeAsArrays(t *testing.T) {
+	t.Parallel()
+	r, err := Reconcile(context.Background(), nil, nil, Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	b, err := json.Marshal(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(string(b), "null") {
+		t.Fatalf("empty report contains null: %s", b)
 	}
 }
 

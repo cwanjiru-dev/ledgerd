@@ -192,7 +192,12 @@ func Reconcile(ctx context.Context, stmt []StatementLine, entries []LedgerEntry,
 		}
 	}
 
-	var r Report
+	// Non-nil slices so empty results encode as [] rather than null.
+	r := Report{
+		Matched:            make([]Match, 0, len(lines)),
+		UnmatchedStatement: []StatementLine{},
+		UnmatchedLedger:    []LedgerEntry{},
+	}
 	var err error
 	for i, l := range lines {
 		if r.StatementTotal, err = r.StatementTotal.Add(l.Amount); err != nil {

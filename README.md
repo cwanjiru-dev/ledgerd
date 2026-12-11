@@ -1,6 +1,8 @@
 # ledgerd
 
 [![CI](https://github.com/cwanjiru-dev/ledgerd/actions/workflows/ci.yml/badge.svg)](https://github.com/cwanjiru-dev/ledgerd/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/cwanjiru-dev/ledgerd.svg)](https://pkg.go.dev/github.com/cwanjiru-dev/ledgerd)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 `ledgerd` is a small, deterministic **double-entry ledger service** with a
 write-ahead log, idempotent transaction posting, and statement
@@ -35,6 +37,7 @@ explained.
 - [Development](#development)
 - [Continuous integration](#continuous-integration)
 - [Roadmap](#roadmap)
+- [License](#license)
 
 ---
 
@@ -340,3 +343,9 @@ Each item is a natural next change that fits the current boundaries:
 - **Reversals** as first-class linked transactions rather than ad-hoc
   opposite postings.
 - **Streaming reconciliation** for statements that exceed memory.
+
+---
+
+## License
+
+MIT. See [LICENSE](LICENSE).

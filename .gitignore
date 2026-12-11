@@ -1,0 +1,5 @@
+/bin/
+/data/
+*.wal
+coverage.out
+*.test

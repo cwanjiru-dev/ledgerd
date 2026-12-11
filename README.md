@@ -300,6 +300,7 @@ make lint        # golangci-lint run ./...
 make fuzz        # each fuzz target for FUZZTIME (default 30s)
 make fuzz FUZZTIME=5m
 make run         # build and serve on 127.0.0.1:8080 with ./data
+scripts/build-release.sh v0.2.0   # dry-run the release archives into dist/
 ```
 
 The test suite runs in a few seconds and is race-clean. Statement coverage
@@ -328,6 +329,9 @@ Conventions:
 | `fuzz` | each fuzz target for 20s; failing inputs are uploaded as artifacts |
 | `lint` | `golangci-lint` v2.6 with `.golangci.yml` (staticcheck, errorlint, gosec, revive, …) |
 | `build` | `CGO_ENABLED=0` binaries for linux/amd64, linux/arm64, darwin/arm64, windows/amd64, plus a binary smoke test |
+| `docker` | builds the distroless image from `Dockerfile` and runs `-version` inside it |
+
+Pushing a `vX.Y.Z` tag runs `.github/workflows/release.yml`. It runs the tests, then `scripts/build-release.sh` builds archives for Linux, macOS and Windows (amd64 and arm64), writes `SHA256SUMS`, and publishes a GitHub release with notes taken from `CHANGELOG.md`. Dependabot keeps Go modules, GitHub Actions and the Docker base images up to date.
 
 ---
 

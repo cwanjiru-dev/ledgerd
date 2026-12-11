@@ -3,3 +3,5 @@
 *.wal
 coverage.out
 *.test
+/dist/
+/build/

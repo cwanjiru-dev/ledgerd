@@ -132,7 +132,7 @@ func (l *Log) recover(path string) error {
 
 	hdr := make([]byte, headerSize)
 	if _, err := l.f.ReadAt(hdr, 0); err != nil {
-		return fmt.Errorf("%w: reading header: %v", ErrCorrupt, err)
+		return fmt.Errorf("%w: reading header: %w", ErrCorrupt, err)
 	}
 	if string(hdr) != magic {
 		return fmt.Errorf("%w: bad magic %q", ErrCorrupt, hdr)

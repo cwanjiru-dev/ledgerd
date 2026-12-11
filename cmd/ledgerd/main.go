@@ -130,7 +130,8 @@ func run(ctx context.Context, cfg config, logOut io.Writer, ready chan<- string)
 	logger.Info("ledger ready", "version", version, "accounts", st.Accounts,
 		"transactions", st.Transactions, "replay", time.Since(start))
 
-	ln, err := net.Listen("tcp", cfg.addr)
+	var lc net.ListenConfig
+	ln, err := lc.Listen(ctx, "tcp", cfg.addr)
 	if err != nil {
 		return fmt.Errorf("listen: %w", err)
 	}
@@ -161,7 +162,8 @@ func run(ctx context.Context, cfg config, logOut io.Writer, ready chan<- string)
 	}
 
 	logger.Info("shutting down", "grace", cfg.shutdownTimeout)
-	shutdownCtx, cancel := context.WithTimeout(context.Background(), cfg.shutdownTimeout)
+	// ctx is already canceled; keep its values but not its cancellation.
+	shutdownCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), cfg.shutdownTimeout)
 	defer cancel()
 	if err := srv.Shutdown(shutdownCtx); err != nil {
 		_ = srv.Close()

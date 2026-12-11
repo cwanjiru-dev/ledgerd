@@ -303,7 +303,7 @@ make run         # build and serve on 127.0.0.1:8080 with ./data
 ```
 
 The test suite runs in a few seconds and is race-clean. Statement coverage
-is about 86% overall.
+is about 88% overall.
 
 Conventions:
 
